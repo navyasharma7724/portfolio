@@ -10,8 +10,17 @@ import {
   FaCss3Alt,
   FaMicrosoft,
   FaHashtag,
+  FaGraduationCap,
+  FaUsers,
 } from "react-icons/fa";
 import resumePdf from '../assets/Navya_Sharma_Resume_.pdf';
+import {
+  FaBrain,
+  FaLaptopCode,
+} from "react-icons/fa";
+import Skills from "../components/Skills";
+import "./Home.css";
+import JourneyTimeline from "../components/JourneyTimeline";
 
 export default function Home() {
   const techItems = [
@@ -23,129 +32,143 @@ export default function Home() {
     { icon: <SiSqlite />, label: "SQL" },
     { icon: <FaMicrosoft />, label: "Azure" }
   ];
-    return (
-        <section className="hero-background grid-overlay animate" style={styles.hero}>
-            <div style={styles.left}>
+  return (
+    <main className="portfolio-home">
+      <section className="home-hero" aria-labelledby="home-heading">
+        <div className="home-hero-content">
+          <h1 id="home-heading" className="text-white-gradient" style={styles.heading}>
+            Navya Sharma
+          </h1>
 
-                <h1 style={styles.heading}>
-                    Navya Sharma
-                </h1>
+          <h2 style={styles.kicker}>
+            Full-Stack Software Engineer · AI Enthusiast · Out of-the-Box Thinker
+          </h2>
 
-                <br />
+          <p className="hero-tagline">
+            Turning <span className="hero-tagline-question">&ldquo;what if?&rdquo;</span> into{' '}
+            <span className="hero-tagline-next">&ldquo;what&apos;s next?&rdquo;</span>
+          </p>
 
-                <h2 style={styles.kicker}>
-                    Software Engineer • Systems Builder • Problem Solver   
-                </h2>
-
-                <p style={styles.description}>
-                    <span style={styles.descriptionHighlight}>Building full-stack systems and production-scale applications. </span>
-                    <br />
-                    Enhancing user experience and optimizing performance. 
-                    <br />
-                    Creating real-world impact and innovating solutions.
-                </p>
-
-                <div style={styles.metrics}>
-                    <div>
-                        <h3 style={styles.metricNumber}>100+</h3>
-                        <p style={styles.metricLabel}>Users Supported</p>
-                    </div>
-                    <div>
-                        <h3 style={styles.metricNumber}>25%</h3>
-                        <p style={styles.metricLabel}>Performance Improvements</p>
-                    </div>
-                    <div>
-                        <h3 style={styles.metricNumber}>1,500+</h3>
-                        <p style={styles.metricLabel}>Students Impacted</p>
-                    </div>
-                </div>
+          <p style={styles.description}>
+            <span style={styles.descriptionHighlight}> 
+              Give me an interesting problem and a blank editor, and I&apos;ll build a solution from scratch. 
               
-              <div style={styles.buttonRow}>
-                <a href={resumePdf} target="_blank" rel="noopener noreferrer" style={styles.button}>
-                  View Resume     
-                </a>
+              <p></p>I love building full-stack applications, experimenting with AI, and transforming ambitious ideas into software people actually use. </span>
+          </p>
 
-                <Link to="/contact" style={styles.button}>
-                  Contact Me
-                </Link>
-              </div>
-            </div>
+          <div className="hero-metrics" role="group" aria-label="Impact and expertise">
 
-            {/*
-            <div style={styles.center}>
-                <div className="tech-slider">
-                  <div className="tech-track">
-                    {techItems.concat(techItems).map((item, index) => (
-                        <div key={index} style={styles.techItem}>
-                            {item.icon}
-                            {item.label}
-                        </div>
-                    ))}
+        <div className="hero-metric">
+          <FaLaptopCode className="hero-metric-icon" aria-hidden="true" />
+          <h3 className="hero-metric-value">Full-Stack</h3>
+          <p className="hero-metric-label">Product Development</p>
+        </div>
+
+        <div className="hero-metric">
+          <FaBrain className="hero-metric-icon" aria-hidden="true" />
+          <h3 className="hero-metric-value">AI Powered</h3>
+          <p className="hero-metric-label">Software Solutions</p>
+        </div>
+
+        <div className="hero-metric">
+          <FaUsers className="hero-metric-icon" aria-hidden="true" />
+          <h3 className="hero-metric-value">User-Centric</h3>
+          <p className="hero-metric-label">Design</p>
+        </div>
+
+      </div>
+
+          <div style={styles.buttonRow}>
+            <a href={resumePdf} target="_blank" rel="noopener noreferrer" style={styles.button}>
+              View Resume
+            </a>
+            <Link to="/contact" style={styles.button}>
+              Contact Me
+            </Link>
+          </div>
+        </div>
+
+        {/*
+        <div style={styles.center}>
+          <div className="tech-slider">
+            <div className="tech-track">
+              {techItems.concat(techItems).map((item, index) => (
+                <div key={index} style={styles.techItem}>
+                  {item.icon}
+                  {item.label}
                 </div>
-              </div>
+              ))}
             </div>
-            */}
+          </div>
+        </div>
+        */}
 
-            <div style={styles.right}>
-                <img
-                    src={profileImage}
-                    alt="Navya Sharma"
-                    style={styles.image}
-                />
+        <div className="home-portrait">
+          <img
+            src={profileImage}
+            alt="Navya Sharma"
+            style={styles.image}
+          />
+        </div>
+      </section>
+
+      <section className="skills-section education-section" aria-labelledby="education-heading">
+        <div className="skills-container">
+          <p className="skills-eyebrow">01 / ACADEMIC FOUNDATION</p>
+          <h2 className="skills-heading" id="education-heading">Education<span>.</span></h2>
+        <div className="education-card">
+          <div className="education-emblem" aria-hidden="true">
+            <FaGraduationCap />
+          </div>
+          <div className="education-content">
+            <div className="education-header">
+              <p className="education-eyebrow">Rutgers University</p>
+              <span className="education-dates">2021 &ndash; 2025</span>
             </div>
-        </section>
-    );
+            <p className="education-location">New Brunswick, New Jersey</p>
+            <h3 className="education-degree">Bachelor of Science in Computer Science</h3>
+            <p className="education-minors-label">Minors</p>
+            <div className="education-subjects" aria-label="Minors">
+              <span>Data Science</span>
+              <span>Creative Writing</span>
+            </div>
+          </div>
+        </div>
+        </div>
+      </section>
+      <Skills />
+      
+      {/* Your new interactive timeline */}
+      <JourneyTimeline />
+    </main>
+  );
 }
 
 const styles = {
-  hero: {
-    display: "grid",
-    gridTemplateAreas: `
-      "left right"
-      "slider slider"
-      "button button"
-    `,
-    maxWidth: "1200px",
-    margin: "0 auto",
-    padding: "120px 20px",
-    rowGap: "20px",
-    columnGap: "80px",  
-  },
-
-  left: {
-    gridArea: "left",
-  },
-
-  right: {
-    gridArea: "right",
-    display: "flex",
-    justifyContent: "center",
-  },
-
   techSlider: {
     gridArea: "slider",
     width: "100%",
   },
 
   kicker: {
+    marginTop: "14px",
     textTransform: "uppercase",
     fontSize: "14px",
     letterSpacing: "2px",
-    color: "#82a5f0ff",
+    background: "linear-gradient(90deg, #60a5fa, #a78bfa)", // blue to purple
+    WebkitBackgroundClip: "text",
+    WebkitTextFillColor: "transparent",
+    color: "#60a5fa",
     fontWeight: "600",
     marginBottom: "15px",
   },
 
   heading: {
     fontFamily: "JetBrains Mono, IBM Plex Mono, monospace",
-    fontSize: "72px",
+    fontSize: "clamp(36px, 6vw, 72px)",
     lineHeight: "1",
     marginBottom: "10px",
     letterSpacing: "-1px",
-    background: "linear-gradient(90deg, #60a5fa, #a78bfa)",
-    WebkitBackgroundClip: "text",
-    WebkitTextFillColor: "transparent",
-    color: "#ffffffff"
   },
 
   subheading: {
@@ -181,6 +204,7 @@ const styles = {
 
   buttonRow: {
     display: "flex",
+    flexWrap: "wrap",
     gap: "16px",
     justifyContent: "flex-start",
     marginTop: "24px",
@@ -207,7 +231,8 @@ const styles = {
   },
 
   image: {
-    width: "340px",
+    display: "block",
+    width: "100%",
     borderRadius: "16px",
     objectFit: "cover",
     boxShadow: "0 10px 40px rgba(0,0,0,0.12)",
@@ -223,13 +248,16 @@ const styles = {
   },
 
   metricNumber: {
-    fontSize: "28px",
+    fontSize: "22px",
     fontWeight: "600",
+    color: "#e2e8f0",
+    marginBottom: "8px",
   },
 
   metricLabel: {
     fontSize: "13px",
     color: "#94a3b8",
+    lineHeight: "1.5",
   },
 
   badge: {
@@ -278,4 +306,58 @@ const styles = {
     overflow: "hidden",
     marginTop: "-100px",
   },
+
+  educationSection: {
+    maxWidth: "800px",
+    margin: "60px auto",
+    padding: "80px 20px",
+  },
+
+  sectionTitle: {
+    fontFamily: "JetBrains Mono, IBM Plex Mono, monospace",
+    fontSize: "14px",
+    letterSpacing: "2px",
+    color: "#38bdf8",
+    textTransform: "uppercase",
+    marginBottom: "30px",
+  },
+
+  educationCard: {
+    padding: "24px",
+    borderRadius: "12px",
+    background: "rgba(255,255,255,0.03)",
+    border: "1px solid rgba(255,255,255,0.1)",
+    backdropFilter: "blur(8px)",
+  },
+
+  educationHeader: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: "12px",
+  },
+
+  schoolName: {
+    fontSize: "20px",
+    fontWeight: "600",
+    color: "#e2e8f0",
+  },
+
+  educationDates: {
+    fontSize: "13px",
+    color: "#94a3b8",
+    fontFamily: "JetBrains Mono, monospace",
+  },
+
+  degree: {
+    fontSize: "16px",
+    color: "#cbd5f5",
+    marginBottom: "6px",
+  },
+
+  minors: {
+    fontSize: "14px",
+    color: "#94a3b8",
+  },
+  
 };

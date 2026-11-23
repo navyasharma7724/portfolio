@@ -1,0 +1,100 @@
+.portfolio-home {
+  --home-gutter: clamp(20px, 5vw, 64px);
+  --home-content-width: 1120px;
+  --home-content-inset: max(var(--home-gutter), calc((100% - var(--home-content-width)) / 2));
+}
+
+.portfolio-home > section {
+  min-width: 0;
+  padding: clamp(64px, 7vw, 96px) var(--home-content-inset);
+  background: transparent;
+}
+
+.portfolio-home > section + section {
+  --section-tint: 96, 165, 250;
+  --section-wash-position: 12%;
+  background-image:
+    linear-gradient(to bottom, rgba(148, 163, 224, 0.055), transparent 160px),
+    radial-gradient(
+      ellipse 38rem 16rem at var(--section-wash-position) 0%,
+      rgba(var(--section-tint), 0.085),
+      transparent
+    );
+}
+
+.portfolio-home > section + section:nth-of-type(odd) {
+  --section-tint: 167, 139, 250;
+  --section-wash-position: 88%;
+}
+
+.portfolio-home :is(.skills-heading, .journey-heading)::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin-top: 16px;
+  border-radius: 2px;
+  background: rgb(var(--section-tint));
+}
+
+.portfolio-home > .home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 30%);
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+  padding-block: clamp(72px, 9vw, 140px);
+}
+
+.home-hero-content {
+  min-width: 0;
+}
+
+#home-heading {
+  width: fit-content;
+  max-width: 100%;
+}
+
+@media (forced-colors: none) {
+  #home-heading {
+    filter: drop-shadow(0 0 14px rgba(129, 140, 248, 0.34));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  #home-heading {
+    animation: home-name-glow 1.6s ease-in-out;
+  }
+}
+
+@keyframes home-name-glow {
+  50% {
+    filter: drop-shadow(0 0 20px rgba(129, 140, 248, 0.68));
+  }
+}
+
+.home-portrait {
+  justify-self: center;
+  width: min(100%, 340px);
+  padding: 8px;
+  border: 1px solid rgba(167, 139, 250, 0.48);
+  border-radius: 24px;
+  background: rgba(15, 23, 42, 0.7);
+  box-shadow: 0 0 48px rgba(129, 140, 248, 0.17);
+}
+
+.home-portrait img:hover {
+  transform: none;
+}
+
+@media (max-width: 800px) {
+  .portfolio-home > .home-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-portrait {
+    justify-self: start;
+    width: min(100%, 280px);
+  }
+
+}
+
