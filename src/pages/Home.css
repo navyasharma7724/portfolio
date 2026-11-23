@@ -10,33 +10,6 @@
   background: transparent;
 }
 
-.portfolio-home > section + section {
-  --section-tint: 96, 165, 250;
-  --section-wash-position: 12%;
-  background-image:
-    linear-gradient(to bottom, rgba(148, 163, 224, 0.055), transparent 160px),
-    radial-gradient(
-      ellipse 38rem 16rem at var(--section-wash-position) 0%,
-      rgba(var(--section-tint), 0.085),
-      transparent
-    );
-}
-
-.portfolio-home > section + section:nth-of-type(odd) {
-  --section-tint: 167, 139, 250;
-  --section-wash-position: 88%;
-}
-
-.portfolio-home :is(.skills-heading, .journey-heading)::after {
-  content: "";
-  display: block;
-  width: 48px;
-  height: 3px;
-  margin-top: 16px;
-  border-radius: 2px;
-  background: rgb(var(--section-tint));
-}
-
 .portfolio-home > .home-hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(220px, 30%);

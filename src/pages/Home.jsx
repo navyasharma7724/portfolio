@@ -41,7 +41,7 @@ export default function Home() {
           </h1>
 
           <h2 style={styles.kicker}>
-            Full-Stack Software Engineer · AI Enthusiast · Out of-the-Box Thinker
+            Full-Stack Software Engineer · AI Enthusiast · Serial Leader 
           </h2>
 
           <p className="hero-tagline">
@@ -53,7 +53,7 @@ export default function Home() {
             <span style={styles.descriptionHighlight}> 
               Give me an interesting problem and a blank editor, and I&apos;ll build a solution from scratch. 
               
-              <p></p>I love building full-stack applications, experimenting with AI, and transforming ambitious ideas into software people actually use. </span>
+              <p></p>I love creating full-stack applications, experimenting with AI, and transforming ambitious ideas into software people actually use. </span>
           </p>
 
           <div className="hero-metrics" role="group" aria-label="Impact and expertise">

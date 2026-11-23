@@ -266,6 +266,7 @@ const filters = [
 ];
 
 export default function JourneyTimeline() {
+  const [isTimelineOpen, setTimelineOpen] = useState(true);
   const [filter, setFilter] = useState("All");
   const [expanded, setExpanded] = useState(["fiserv-fulltime"]);
   const [progress, setProgress] = useState(0);
@@ -280,6 +281,8 @@ export default function JourneyTimeline() {
 
   // Reveal cards as they enter the viewport.
   useEffect(() => {
+    if (!isTimelineOpen) return;
+
     const cards = timelineRef.current?.querySelectorAll(
       ".journey-item"
     );
@@ -309,10 +312,12 @@ export default function JourneyTimeline() {
     cards.forEach((card) => observer.observe(card));
 
     return () => observer.disconnect();
-  }, [filter]);
+  }, [filter, isTimelineOpen]);
 
   // Illuminate the timeline as the user scrolls.
   useEffect(() => {
+    if (!isTimelineOpen) return;
+
     let frame = null;
 
     const updateProgress = () => {
@@ -353,7 +358,7 @@ export default function JourneyTimeline() {
         window.cancelAnimationFrame(frame);
       }
     };
-  }, [filter, expanded]);
+  }, [filter, expanded, isTimelineOpen]);
 
   const toggleExpanded = (id) => {
     setExpanded((current) =>
@@ -389,142 +394,156 @@ export default function JourneyTimeline() {
             here's a look at the experiences, projects, and
             milestones that have shaped my journey.
           </p>
-        </div>
-
-        <div
-          className="journey-filters"
-          role="group"
-          aria-label="Filter timeline milestones"
-        >
-          {filters.map((item) => (
-            <button
-              key={item}
-              type="button"
-              className={`journey-filter ${
-                filter === item ? "active" : ""
-              }`}
-              onClick={() => changeFilter(item)}
-              aria-pressed={filter === item}
-            >
-              {item}
-            </button>
-          ))}
-        </div>
-
-        <div className="journey-timeline" ref={timelineRef}>
-          <div className="journey-line" aria-hidden="true">
-            <div
-              className="journey-line-progress"
-              style={{ height: `${progress}%` }}
+          <button
+            type="button"
+            className="journey-filter active journey-section-toggle"
+            aria-expanded={isTimelineOpen}
+            aria-controls="journey-timeline-panel"
+            onClick={() => setTimelineOpen((open) => !open)}
+          >
+            {isTimelineOpen ? "Hide timeline" : "Show timeline"}
+            <FaChevronDown
+              className={`journey-chevron ${isTimelineOpen ? "rotated" : ""}`}
+              aria-hidden="true"
             />
+          </button>
+        </div>
+
+        <div id="journey-timeline-panel" hidden={!isTimelineOpen}>
+          <div
+            className="journey-filters"
+            role="group"
+            aria-label="Filter timeline milestones"
+          >
+            {filters.map((item) => (
+              <button
+                key={item}
+                type="button"
+                className={`journey-filter ${
+                  filter === item ? "active" : ""
+                }`}
+                onClick={() => changeFilter(item)}
+                aria-pressed={filter === item}
+              >
+                {item}
+              </button>
+            ))}
           </div>
 
-          {visibleMilestones.map((item, index) => {
-            const Icon = item.icon;
-            const isExpanded = expanded.includes(item.id);
-            const isLeft = index % 2 === 0;
-
-            return (
+          <div className="journey-timeline" ref={timelineRef}>
+            <div className="journey-line" aria-hidden="true">
               <div
-                className={`journey-item ${
-                  isLeft ? "journey-left" : "journey-right"
-                }`}
-                key={item.id}
-              >
+                className="journey-line-progress"
+                style={{ height: `${progress}%` }}
+              />
+            </div>
+
+            {visibleMilestones.map((item, index) => {
+              const Icon = item.icon;
+              const isExpanded = expanded.includes(item.id);
+              const isLeft = index % 2 === 0;
+
+              return (
                 <div
-                  className="journey-node"
-                  aria-hidden="true"
+                  className={`journey-item ${
+                    isLeft ? "journey-left" : "journey-right"
+                  }`}
+                  key={item.id}
                 >
-                  <Icon />
-                </div>
-
-                <article className="journey-card">
-                  <div className="journey-card-top">
-                    <span className="journey-date">
-                      {item.period}
-                    </span>
-
-                    <span className="journey-category">
-                      {item.category}
-                    </span>
-                  </div>
-
-                  <h3 className="journey-title">
-                    {item.title}
-                  </h3>
-
-                  <p className="journey-organization">
-                    {item.organization}
-                  </p>
-
-                  <p className="journey-description">
-                    {item.description}
-                  </p>
-
-                  <div className="journey-tags">
-                    {item.tags.map((tag) => (
-                      <span className="journey-tag" key={tag}>
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  {item.note && (
-                    <p className="journey-note">
-                      {item.note}
-                    </p>
-                  )}
-
-                  <button
-                    type="button"
-                    className="journey-expand"
-                    aria-expanded={isExpanded}
-                    aria-controls={`journey-details-${item.id}`}
-                    onClick={() => toggleExpanded(item.id)}
-                  >
-                    <span>
-                      {isExpanded
-                        ? "Show less"
-                        : "Explore milestone"}
-                    </span>
-
-                    <FaChevronDown
-                      className={`journey-chevron ${
-                        isExpanded ? "rotated" : ""
-                      }`}
-                      aria-hidden="true"
-                    />
-                  </button>
-
                   <div
-                    id={`journey-details-${item.id}`}
-                    className={`journey-details ${
-                      isExpanded ? "expanded" : ""
-                    }`}
-                    inert={!isExpanded}
+                    className="journey-node"
+                    aria-hidden="true"
                   >
-                    <div className="journey-details-inner">
-                      <ul>
-                        {item.highlights.map((highlight) => (
-                          <li key={highlight}>
-                            {highlight}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                    <Icon />
                   </div>
-                </article>
-              </div>
-            );
-          })}
-        </div>
 
-        <div className="journey-footer">
-          <p>And the journey continues...</p>
-          <a href="#journey" className="journey-back">
-            <FaArrowUp aria-hidden="true" />
-            Back to timeline
-          </a>
+                  <article className="journey-card">
+                    <div className="journey-card-top">
+                      <span className="journey-date">
+                        {item.period}
+                      </span>
+
+                      <span className="journey-category">
+                        {item.category}
+                      </span>
+                    </div>
+
+                    <h3 className="journey-title">
+                      {item.title}
+                    </h3>
+
+                    <p className="journey-organization">
+                      {item.organization}
+                    </p>
+
+                    <p className="journey-description">
+                      {item.description}
+                    </p>
+
+                    <div className="journey-tags">
+                      {item.tags.map((tag) => (
+                        <span className="journey-tag" key={tag}>
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    {item.note && (
+                      <p className="journey-note">
+                        {item.note}
+                      </p>
+                    )}
+
+                    <button
+                      type="button"
+                      className="journey-expand"
+                      aria-expanded={isExpanded}
+                      aria-controls={`journey-details-${item.id}`}
+                      onClick={() => toggleExpanded(item.id)}
+                    >
+                      <span>
+                        {isExpanded
+                          ? "Show less"
+                          : "Explore milestone"}
+                      </span>
+
+                      <FaChevronDown
+                        className={`journey-chevron ${
+                          isExpanded ? "rotated" : ""
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </button>
+
+                    <div
+                      id={`journey-details-${item.id}`}
+                      className={`journey-details ${
+                        isExpanded ? "expanded" : ""
+                      }`}
+                      inert={!isExpanded}
+                    >
+                      <div className="journey-details-inner">
+                        <ul>
+                          {item.highlights.map((highlight) => (
+                            <li key={highlight}>
+                              {highlight}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="journey-footer">
+            <a href="#journey" className="journey-back">
+              <FaArrowUp aria-hidden="true" />
+              Back to timeline
+            </a>
+          </div>
         </div>
       </div>
     </section>

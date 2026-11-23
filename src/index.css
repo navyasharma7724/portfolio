@@ -49,6 +49,17 @@ body {
   background-position: center top;
 }
 
+.app-shell::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-inline: 0;
+  inset-block-end: 0;
+  height: clamp(180px, 34vh, 360px);
+  background: linear-gradient(to bottom, transparent, #17182e 88%);
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: no-preference) and (any-hover: hover) and (any-pointer: fine) {
   .app-grid::after {
     content: "";
@@ -70,6 +81,34 @@ body {
     opacity: 0.75;
     transition-duration: 160ms;
   }
+}
+
+/* Section transitions on Home and About */
+:is(.portfolio-home, .about-page) > section + section {
+  --section-tint: 96, 165, 250;
+  --section-wash-position: 12%;
+  background-image:
+    linear-gradient(to bottom, rgba(148, 163, 224, 0.055), transparent 160px),
+    radial-gradient(
+      ellipse 38rem 16rem at var(--section-wash-position) 0%,
+      rgba(var(--section-tint), 0.085),
+      transparent
+    );
+}
+
+:is(.portfolio-home, .about-page) > section + section:nth-of-type(odd) {
+  --section-tint: 167, 139, 250;
+  --section-wash-position: 88%;
+}
+
+:is(.portfolio-home, .about-page) > section + section h2::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin-top: 16px;
+  border-radius: 2px;
+  background: rgb(var(--section-tint));
 }
 
 /* Hero Background */
