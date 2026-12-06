@@ -8,7 +8,15 @@ const linkStyle = ({ isActive }) => ({
 
 export default function NavBar() {
     return (
-        <nav style={{ display: 'flex', gap: '16px', padding: '16px', borderBottom: '1px solid #ccc' }}>
+        <nav
+            style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                gap: '10px clamp(20px, 3vw, 28px)',
+                padding: '16px',
+                borderBottom: '1px solid #ccc',
+            }}
+        >
             <NavLink to="/" className="text-white-gradient" style={linkStyle} end>
                 Home
             </NavLink>
@@ -17,6 +25,9 @@ export default function NavBar() {
             </NavLink>
             <NavLink to="/experience" className="text-white-gradient" style={linkStyle}>
                 Experience
+            </NavLink>
+            <NavLink to="/projects" className="text-white-gradient" style={linkStyle}>
+                Projects & Awards
             </NavLink>
             <NavLink to="/contact" className="text-white-gradient" style={linkStyle}>
                 Contact

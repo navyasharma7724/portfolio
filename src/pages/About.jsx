@@ -15,6 +15,7 @@ import {
 } from "react-icons/fa";
 import profileImage from "../assets/profile.jpg";
 import "./About.css";
+import gradPhotoImage from '../assets/navya_grad_photo_1.jpg';
 
 const principles = [
   {
@@ -183,11 +184,13 @@ export default function About() {
 
           <Reveal className="about-photo-area">
             <div className="about-photo-frame">
-              <img
-                src={profileImage}
-                alt="Portrait of Navya Sharma"
-                className="about-photo"
-              />
+              <div className="about-photo-crop">
+                <img
+                  src={gradPhotoImage}
+                  alt="Portrait of Navya Sharma"
+                  className="about-photo"
+                />
+              </div>
               <span className="about-photo-corner about-photo-tl" />
               <span className="about-photo-corner about-photo-br" />
             </div>
