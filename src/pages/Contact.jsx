@@ -19,7 +19,7 @@ export default function Contact() {
   }
 
   return (
-    <main className="contact-page">
+    <main className="contact-page page-entrance">
       <header className="contact-header">
         <h1 className="text-white-gradient">Contact</h1>
         <p>

@@ -914,9 +914,9 @@ export default function Experience() {
           HERO
           ===================================== */}
 
-      <header className="exp-hero">
+      <header className="exp-hero page-entrance">
         <div className="exp-container">
-          <Reveal>
+          <div>
             <p className="exp-eyebrow">
               THE WORK BEHIND THE JOURNEY
             </p>
@@ -954,7 +954,7 @@ export default function Experience() {
               <span />
               <span />
             </div>
-          </Reveal>
+          </div>
         </div>
       </header>
 

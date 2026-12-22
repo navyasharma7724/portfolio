@@ -22,12 +22,6 @@
   min-width: 0;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .home-hero:not(:focus-within) {
-    animation: fadeUp 0.7s ease;
-  }
-}
-
 #home-heading {
   width: fit-content;
   max-width: 100%;

@@ -347,9 +347,9 @@ export default function Projects() {
           HERO
           ===================================== */}
 
-      <header className="pa-hero">
+      <header className="pa-hero page-entrance">
         <div className="pa-container">
-          <Reveal>
+          <div>
             <p className="pa-eyebrow">
               CREATION & RECOGNITION
             </p>
@@ -383,7 +383,7 @@ export default function Projects() {
                 />
               ))}
             </div>
-          </Reveal>
+          </div>
         </div>
       </header>
 

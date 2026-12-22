@@ -143,9 +143,9 @@ export default function About() {
   return (
     <main className="about-page" id="about-top">
       {/* INTRODUCTION */}
-      <section className="about-hero" aria-labelledby="about-title">
+      <section className="about-hero page-entrance" aria-labelledby="about-title">
         <div className="about-container about-hero-layout">
-          <Reveal className="about-hero-copy">
+          <div className="about-hero-copy">
             <p className="about-eyebrow">
               01 / BEYOND THE CODE
             </p>
@@ -180,9 +180,9 @@ export default function About() {
               Get to know me
               <FaArrowRight aria-hidden="true" />
             </a>
-          </Reveal>
+          </div>
 
-          <Reveal className="about-photo-area">
+          <div className="about-photo-area">
             <div className="about-photo-frame">
               <div className="about-photo-crop">
                 <img
@@ -197,7 +197,7 @@ export default function About() {
             <p className="about-photo-caption">
               // Always curious about what's next
             </p>
-          </Reveal>
+          </div>
         </div>
       </section>
 

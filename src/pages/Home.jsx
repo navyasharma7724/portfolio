@@ -34,7 +34,7 @@ export default function Home() {
   ];
   return (
     <main className="portfolio-home">
-      <section className="home-hero" aria-labelledby="home-heading">
+      <section className="home-hero page-entrance" aria-labelledby="home-heading">
         <div className="home-hero-content">
           <h1 id="home-heading" className="text-white-gradient" style={styles.heading}>
             Navya Sharma

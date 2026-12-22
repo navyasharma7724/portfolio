@@ -4,13 +4,6 @@
   padding-block: clamp(56px, 8vw, 112px);
 }
 
-/* Match the existing page entrance animation without affecting reduced-motion users. */
-@media (prefers-reduced-motion: no-preference) {
-  .contact-page {
-    animation: fadeUp 0.8s ease;
-  }
-}
-
 .contact-header {
   margin-bottom: 32px;
 }

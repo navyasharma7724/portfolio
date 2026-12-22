@@ -140,6 +140,13 @@ body {
   animation: fadeUp 0.8s ease forwards;
 }
 
+/* Page entrance: starts as soon as a route mounts, without a viewport observer. */
+@media (prefers-reduced-motion: no-preference) {
+  .page-entrance {
+    animation: fadeUp 0.8s ease;
+  }
+}
+
 a:hover {
   transform: translateY(-2px);
 }
